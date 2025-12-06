@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Expense Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>💰 Simple Expense Tracker</h2>
+
+      <!-- add expense -->
+      <div class="form-section">
+        <select id="category" aria-label="Category">
+          <option value="" disabled selected>Category</option> //name of the select
+          <option value="Health">Health</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Transport">Transport</option>
+          <option value="Food & Drinks">Food & Drinks</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Others">Others</option>
+        </select>
+        <input type="number" id="amount" placeholder="Amount" />
+        <input type="text" id="description" placeholder="Description" />
+        <input type="date" id="date" title="Select a date" />
+        <button onclick="addExpense()">Add Expense</button>
+      </div>
+
+      <!-- sort filter -->
+      <div class="filter-section">
+        <label>
+          Sort by:
+          <select id="sortBy" onchange="renderTable()">
+            <option value="date">Date</option>
+            <option value="amount">Amount</option>
+            <option value="category">Category</option>
+          </select>
+        </label>
+        <label>
+          Filter:
+          <input type="date" id="filterStart" />
+        </label>
+        <label>
+          To
+          <input type="date" id="filterEnd" />
+        </label>
+        <button onclick="applyFilter()">Apply</button>
+      </div>
+
+      <!-- expense table -->
+      <table id="expenseTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Description</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <!-- total summary -->
+      <div class="summary">
+        <h3>📊 Summary by Category</h3>
+        <ul id="summaryList"></ul>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
